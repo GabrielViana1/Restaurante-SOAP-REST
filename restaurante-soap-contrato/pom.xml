@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contrato SOAP: interfaces @WebService usadas pelo servidor (implementa)
+     e pelo desktop Swing (consome). O WSDL é gerado pelo Metro a partir delas. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>br.edu.soa</groupId>
+    <artifactId>laboratorio-restaurante</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>restaurante-soap-contrato</artifactId>
+  <packaging>jar</packaging>
+
+  <dependencies>
+    <dependency>
+      <groupId>br.edu.soa</groupId>
+      <artifactId>restaurante-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.jws</groupId>
+      <artifactId>jakarta.jws-api</artifactId>
+    </dependency>
+  </dependencies>
+</project>

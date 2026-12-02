@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Servidor SOAP (Metro/JAX-WS) empacotado como WAR para o Tomcat 10.1.
+     Endereço: http://localhost:8080/restaurante -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>br.edu.soa</groupId>
+    <artifactId>laboratorio-restaurante</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>restaurante-soap-servidor</artifactId>
+  <packaging>war</packaging>
+
+  <properties>
+    <!-- Faz o Eclipse publicar no Tomcat com o contexto /restaurante -->
+    <m2eclipse.wtp.contextRoot>restaurante</m2eclipse.wtp.contextRoot>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>br.edu.soa</groupId>
+      <artifactId>restaurante-soap-contrato</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!-- Implementação SOAP (Metro) -->
+    <dependency>
+      <groupId>com.sun.xml.ws</groupId>
+      <artifactId>jaxws-rt</artifactId>
+    </dependency>
+    <!-- JSON do cardápio público (BFF) -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <!-- Servlet API: o Tomcat já fornece -->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- Gera restaurante.war -> contexto /restaurante no Tomcat -->
+    <finalName>restaurante</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.4.0</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

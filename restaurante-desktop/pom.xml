@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Telas Swing (administração + garçom). Só conversam com o servidor por SOAP. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>br.edu.soa</groupId>
+    <artifactId>laboratorio-restaurante</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>restaurante-desktop</artifactId>
+  <packaging>jar</packaging>
+
+  <dependencies>
+    <dependency>
+      <groupId>br.edu.soa</groupId>
+      <artifactId>restaurante-soap-contrato</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!-- Cliente SOAP (Metro) -->
+    <dependency>
+      <groupId>com.sun.xml.ws</groupId>
+      <artifactId>jaxws-rt</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Permite rodar com:  mvn -pl restaurante-desktop exec:java -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <mainClass>br.edu.soa.restaurante.desktop.App</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,22 @@
+# Build
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+
+# Salesforce CLI
+.sf/
+
+# SO
+.DS_Store
+Thumbs.db

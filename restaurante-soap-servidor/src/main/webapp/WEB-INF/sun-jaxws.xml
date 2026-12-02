@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Endpoints SOAP publicados pelo Metro. O WSDL é gerado automaticamente:
+     http://localhost:8080/restaurante/soap/mesas?wsdl  (idem categorias, produtos, pedidos) -->
+<endpoints xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime" version="2.0">
+  <endpoint name="MesaService"      implementation="br.edu.soa.restaurante.soap.MesaEndpoint"      url-pattern="/soap/mesas"/>
+  <endpoint name="CategoriaService" implementation="br.edu.soa.restaurante.soap.CategoriaEndpoint" url-pattern="/soap/categorias"/>
+  <endpoint name="ProdutoService"   implementation="br.edu.soa.restaurante.soap.ProdutoEndpoint"   url-pattern="/soap/produtos"/>
+  <endpoint name="PedidoService"    implementation="br.edu.soa.restaurante.soap.PedidoEndpoint"    url-pattern="/soap/pedidos"/>
+</endpoints>

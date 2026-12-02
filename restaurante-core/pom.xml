@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Núcleo compartilhado: domínio + regras de negócio (aplicação) + JDBC (infraestrutura).
+     Usado tanto pelo SOAP quanto pelo REST (cada um com seu próprio banco). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>br.edu.soa</groupId>
+    <artifactId>laboratorio-restaurante</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>restaurante-core</artifactId>
+  <packaging>jar</packaging>
+
+  <dependencies>
+    <!-- Driver JDBC do MySQL -->
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+    </dependency>
+    <!-- Geração do QR Code (ZXing) -->
+    <dependency>
+      <groupId>com.google.zxing</groupId>
+      <artifactId>javase</artifactId>
+    </dependency>
+    <!-- Testes -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>
